@@ -24,6 +24,30 @@
           "value": "弱下界问的是能否让相对于三元组计数的指数损失任意小。解答可确定每个固定幂次下计数函数的对数增长阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold can be increased to one. At every cutoff of at least one the values zero and one are represented. A loss at least three divided by the exponent therefore gives an immediate bound.",
+        "correspondence": {
+          "conclusion": "Once the exponent and loss are fixed, an eventual threshold makes the actual count strictly greater than the stated real power.",
+          "correspondence": "The frozen manuscript and target match the inclusive-cutoff formulation. Using half the requested loss absorbs the constant in the upstream asymptotic formulation and also accounts for the book's strict cutoff.",
+          "definitions": "The cardinality counts distinct values at most the cutoff that admit three nonnegative integral bases.",
+          "hypotheses": "The exponent is an integer at least three. The loss ranges over all positive reals.",
+          "reviewer": "site-review-4_7UZKaOjemUYqSTC2J5j4-gY1lHnlrYM1yQbu1wPxg",
+          "scope": "This is the weak lower bound in Erdős Problem 325. The strong lower bound is a separate question. The frozen proposition can be settled by a proof or a proof of its negation.",
+          "source_statement": "Erdős and Graham define the counting function on printed p. 45 and ask for the power with an exponent loss after “or even” on printed p. 46. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=42"
+        },
+        "dependencies": "The target uses Mathlib's set cardinality, natural arithmetic, casts and real powers. The pinned Formal Conjectures file supplies a comparison statement. The literature provides partial results.",
+        "domains": "Lean uses natural numbers for the exponent, bases, counted values and cutoff. The loss, quotient in the exponent and comparison lie in the reals.",
+        "evidence": {
+          "audit_sha256": "814b388f3ead8161422a8c7e37367bb54cf88158521e598ce892ce8fbd8a1fd5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf3b064f5a4136c3b57630ad61183ac0633abdaab9616f6f8eba54b6bdac0504"
+        },
+        "nonvacuity": "The hypotheses admit exponent three and arbitrarily small positive losses. For every proposed natural threshold there are arbitrarily large cutoffs satisfying its guard.",
+        "preparer": "site-publication-6014c94bd1e97db3ec3f05963b346ea1ab06de14",
+        "reviewer": "site-review-4_7UZKaOjemUYqSTC2J5j4-gY1lHnlrYM1yQbu1wPxg",
+        "source_sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b",
+        "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "6014c94bd1e97db3ec3f05963b346ea1ab06de14",
         "sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
     }
   }

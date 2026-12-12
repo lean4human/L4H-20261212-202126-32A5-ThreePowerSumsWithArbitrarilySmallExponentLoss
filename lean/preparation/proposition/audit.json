@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint x belongs to the set exactly when x is representable. At cutoff zero the count is one.",
+      "clause": "distinct-bounded-values",
+      "conclusion": "The cardinality is the manuscript's counting function, with one count per integer regardless of the number of representations.",
+      "definitions": "Set.ncard counts distinct members of the subset of the natural interval through the cutoff. That interval is finite.",
+      "dependencies": "The defining predicate and natural interval agree with IsSumThreePower and Set.Iic in the fixed upstream file.",
+      "hypotheses": "The cutoff is a natural number and the admissible exponent is at least three.",
+      "nonvacuity": "Three zero bases represent zero at every natural cutoff.",
+      "quantifiers": "Each cutoff determines one set of values. Membership requires at least one representation of the value.",
+      "scope_and_credit": "The counting convention appears on printed p. 45. The book's strict cutoff on p. 46 gives the same weak asymptotic question by the shift justified above.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For every admissible exponent, a zero base contributes zero. A repeated base contributes once for each position in the sum.",
+      "clause": "nonnegative-bases",
+      "conclusion": "Any admissible triple puts its value in the set when the value is through the cutoff.",
+      "definitions": "The three natural powers are added using natural arithmetic. The equality specifies their sum.",
+      "dependencies": "The natural powers use the same base and exponent types as the fixed upstream predicate.",
+      "hypotheses": "Each base is nonnegative. Repetitions and zeros are allowed.",
+      "nonvacuity": "The triple with bases one, zero and zero represents one whenever the cutoff is at least one.",
+      "quantifiers": "The existential binders choose three natural bases separately for each represented value.",
+      "scope_and_credit": "A zero base embeds the two-power comparison attributed to Erdős and Mahler on p. 46. Hooley's 1964 asymptotic is also for two powers. The resulting lower exponent of two divided by the exponent covers losses strictly above one divided by the exponent. https://doi.org/10.1007/BF01117120",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent three makes the leading real exponent one. The guard excludes exponents zero, one and two.",
+      "clause": "fixed-exponent",
+      "conclusion": "The lower bound is required for every admissible exponent, with a threshold that can depend on the exponent.",
+      "definitions": "The same exponent is used for each summand and is cast to the reals in the quotient.",
+      "dependencies": "Browning reports that the 2004 joint result bounds the number of nonpermutation equal-sum pairs by little o of B cubed for exponents at least thirty-three, with all bases positive and at most B. The permutation pairs number at most six times B cubed. Cauchy–Schwarz on all B cubed triples gives at least a constant times B cubed distinct values. Take B to be the integer part of the kth root of one third of the value cutoff.",
+      "hypotheses": "The guard includes exponent three and makes the real divisor positive.",
+      "nonvacuity": "The cube case satisfies the exponent guard for every positive loss.",
+      "quantifiers": "Each natural exponent at least three has its own statement for all positive losses.",
+      "scope_and_credit": "Browning and Heath-Brown's collision bound gives the strong estimate and thus the full weak estimate for each exponent at least thirty-three. Browning's 2005 introduction reports this 2004 joint result. https://doi.org/10.1007/s00222-004-0360-9 https://arxiv.org/pdf/math/0507541v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loss of zero belongs to the separate strong question in a constant-factor formulation. Losses at or above the leading exponent are immediate on the tail starting at one.",
+      "clause": "arbitrary-positive-loss",
+      "conclusion": "The bound must hold for arbitrarily small losses, including every positive loss smaller than the leading exponent.",
+      "definitions": "The real loss is subtracted from three divided by the real cast of the exponent.",
+      "dependencies": "Wooley's 2015 Theorem 1.1 gives an unconditional cube lower bound with exponent 0.91709477. That stated exponent guarantees the strict frozen inequality for losses strictly greater than 0.08290523.",
+      "hypotheses": "The only condition on the loss is strict positivity.",
+      "nonvacuity": "For cubes the losses one over one hundred and one over one thousand both satisfy the hypothesis.",
+      "quantifiers": "Every positive real loss is universally quantified. This quantifier is independent of the exponent guard.",
+      "scope_and_credit": "Wooley's bound leaves the arbitrarily small cube losses open on this evidence. Hooley and Heath-Brown obtained the weak cube bound under Hasse–Weil hypotheses. Wang's 2023 preprint gives positive lower density for nonnegative cubes in Theorem 1.3 under its automorphy, GRH, ratios and sieve hypotheses. https://arxiv.org/pdf/1502.01944v1#page=1 https://arxiv.org/pdf/2108.03398v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Increasing the threshold preserves the assertion. Taking a natural threshold at least one also handles the endpoint zero.",
+      "clause": "eventual-threshold",
+      "conclusion": "The statement asserts an eventual bound on the whole integer tail.",
+      "definitions": "The guard means that every natural cutoff at or above the chosen threshold must satisfy the inequality.",
+      "dependencies": "Eventually atTop in the fixed Big O statement is quantified over the same natural tails.",
+      "hypotheses": "The threshold is chosen for each exponent and loss. The cutoff may equal the threshold.",
+      "nonvacuity": "A natural threshold always has an infinite tail. Its choice cannot make the guard vacuous.",
+      "quantifiers": "The existential natural threshold follows both universal parameter choices and precedes the universal cutoff.",
+      "scope_and_credit": "This is the sufficiently-large range from Erdős and Graham's question. The order allows dependence on both the fixed exponent and the chosen loss.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the real exponent is zero the power is one for every positive cutoff. For a negative exponent it is at most one there.",
+      "clause": "strict-real-lower-bound",
+      "conclusion": "The comparison puts the power strictly below the count, as does the manuscript's greater-than formulation.",
+      "definitions": "Real.rpow raises the real cast of the cutoff to the real exponent. The cardinality is cast to the reals for the comparison.",
+      "dependencies": "Using the upstream bound at half the chosen loss makes the ratio between the two powers grow without bound. This absorbs any fixed positive multiplicative constant on the tail.",
+      "hypotheses": "On a tail starting at one the real base is positive. The exponent can have either sign.",
+      "nonvacuity": "The two smallest represented values give a count of at least two at every positive cutoff. This settles the nonpositive-exponent cases while leaving positive-exponent cases substantive.",
+      "quantifiers": "The comparison holds for every cutoff on the tail corresponding to the chosen exponent and loss.",
+      "scope_and_credit": "The strict comparison matches the weaker estimate on printed p. 46. The fixed upstream declaration has a placeholder proof and serves as statement evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf3b064f5a4136c3b57630ad61183ac0633abdaab9616f6f8eba54b6bdac0504",
+  "repository": "lean4human/L4H-20261212-202126-32A5-ThreePowerSumsWithArbitrarilySmallExponentLoss",
+  "reviewer_operation": "site-review-4_7UZKaOjemUYqSTC2J5j4-gY1lHnlrYM1yQbu1wPxg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1980 book defines the number of distinct values with nonnegative bases on printed p. 45. The last paragraph of p. 46 separately asks for the weaker exponent after “or even.” Its count below an integer n is the frozen count through n minus one. The book's strict-cutoff bound implies the inclusive bound by inclusion. For the reverse direction apply the inclusive bound through n minus one at half the requested loss. The ratio of that power of n minus one to the desired power of n tends to infinity. This also accommodates real cutoffs by taking integer parts on a smaller loss. The pinned Formal Conjectures declaration Erdos325.erdos_325.variants.weaker has independent universal quantifiers in the opposite order. At each fixed pair it allows a separate Big O constant and threshold. Its bound at half the requested loss absorbs the positive constant and gives the frozen strict inequality eventually. The frozen bound gives the upstream bound with constant one on the same tail. A negation would give a fixed admissible exponent and loss with failures at arbitrarily large cutoffs. This settles the entire weak question in either direction. Bloom's status record dates the open entry to August 31, 2025. A fresh retrieval still lists zero proof claims. Maynard's May 2026 publisher abstract describes a survey of Davenport's and Vaughan's methods. The publisher full text returned HTTP 403, so this audit uses that item only to identify the survey. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=42 https://www.erdosproblems.com/325#content https://doi.org/10.1112/jlms.70554 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/325.lean#L53-L56",
+  "source_digest": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b",
+  "target_id": "proposition"
+}
