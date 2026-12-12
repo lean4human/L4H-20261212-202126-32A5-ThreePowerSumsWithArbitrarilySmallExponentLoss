@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-202126-32A5-ThreePowerSumsWithArbitrarilySmallExponentLoss",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 3$ and each nonnegative integer $x$, let $f_{k,3}(x)$ be the number of distinct integers $n\\le x$ for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.\n\nFor every fixed $k\\ge 3$ and every real $\\varepsilon>0$, does some $x_0=x_0(k,\\varepsilon)$ satisfy $$f_{k,3}(x)>x^{3/k-\\varepsilon}$$ for every integer $x\\ge x_0$?",
+          "title": "Erdős–Graham’s lower bound for sums of three powers with an arbitrarily small exponent loss",
+          "value": "The weak question asks for an arbitrarily small loss from the exponent given by counting triples. Its resolution would determine the logarithmic order of growth for each exponent."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$ 和每个非负整数 $x$，记 $f_{k,3}(x)$ 为不超过 $x$ 且可写成 $n=a^k+b^k+c^k$ 的不同整数 $n$ 的个数，其中 $a,b,c\\in\\mathbb{Z}_{\\ge 0}$。\n\n对每个固定整数 $k\\ge 3$ 和每个实数 $\\varepsilon>0$，是否存在 $x_0=x_0(k,\\varepsilon)$，使每个整数 $x\\ge x_0$ 都满足 $$f_{k,3}(x)>x^{3/k-\\varepsilon}$$？",
+          "title": "埃尔德什与格雷厄姆的三项幂和任意小指数损失下界问题",
+          "value": "弱下界问的是能否让相对于三元组计数的指数损失任意小。解答可确定每个固定幂次下计数函数的对数增长阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, p. 46, final paragraph, the weaker lower bound explicitly posed after the words “or even”. The counting function is defined on p. 45.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
+        "revision": "f2a57915373bec5965c465c64737747e71101158",
+        "sha256": "168d146ecb8b2d6b34c90038eb8af8e3ea222acc6a0fd358543c64ec9d8e3509"
+      },
+      "state": "preparing",
+      "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
+    }
+  }
 }
