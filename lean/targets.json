@@ -32,8 +32,8 @@
         "locator": "Section 5, p. 46, final paragraph, the weaker lower bound explicitly posed after the words “or even”. The counting function is defined on p. 45.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
-        "revision": "f2a57915373bec5965c465c64737747e71101158",
-        "sha256": "168d146ecb8b2d6b34c90038eb8af8e3ea222acc6a0fd358543c64ec9d8e3509"
+        "revision": "6014c94bd1e97db3ec3f05963b346ea1ab06de14",
+        "sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b"
       },
       "state": "preparing",
       "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
