@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the number of distinct integers $n\\le x$ for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.",
+      "id": "distinct-bounded-values",
+      "lean_fragment": "Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three bases may repeat and may be zero.",
+      "id": "nonnegative-bases",
+      "lean_fragment": "∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed $k\\ge 3$",
+      "id": "fixed-exponent",
+      "lean_fragment": "∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The positive exponent loss $\\varepsilon$ is arbitrary",
+      "id": "arbitrary-positive-loss",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does some $x_0=x_0(k,\\varepsilon)$ satisfy $$f_{k,3}(x)>x^{3/k-\\varepsilon}$$ for every integer $x\\ge x_0$?",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ x : ℕ, N ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{k,3}(x)>x^{3/k-\\varepsilon}$$",
+      "id": "strict-real-lower-bound",
+      "lean_fragment": "Real.rpow (x : ℝ) (3 / (k : ℝ) - ε) <\n      ((Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6014c94bd1e97db3ec3f05963b346ea1ab06de14",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks whether, for any fixed exponent and any positive loss, the resulting power is eventually a strict lower bound for the number of distinct sums. The threshold can depend on both choices.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in 1980. Erdős and Kurt Mahler established the two-summand comparison, and Christopher Hooley refined it to an asymptotic formula. Trevor Wooley obtained a lower bound for three positive cubes. Tim Browning and Roger Heath-Brown settled the proposed lower bound for exponents of at least thirty-three.",
+      "motivation": "The number of possible triples gives a natural upper growth exponent for the number of distinct sums. A positive answer would show that different triples producing the same sum do not lower that exponent.",
+      "statement": "For each integer $k\\ge 3$ and each nonnegative integer $x$, let $f_{k,3}(x)$ be the number of distinct integers $n\\le x$ for which $n=a^k+b^k+c^k$ with $a,b,c\\in\\mathbb{Z}_{\\ge 0}$.\n\nFor every fixed $k\\ge 3$ and every real $\\varepsilon>0$, does some $x_0=x_0(k,\\varepsilon)$ satisfy $$f_{k,3}(x)>x^{3/k-\\varepsilon}$$ for every integer $x\\ge x_0$?",
+      "title": "Erdős–Graham’s lower bound for sums of three powers with an arbitrarily small exponent loss"
+    },
+    "zh": {
+      "contribution": "Lean 陈述询问，对每个固定幂次和任意正的指数损失，相应的幂函数是否从某个阈值起始终严格小于不同幂和的个数。阈值可随这两个参数变化。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆于一九八〇年提出此问。埃尔德什与库尔特·马勒证明了两个幂之和的比较下界，克里斯托弗·胡利随后给出了渐近公式。特雷弗·伍利给出了三个正整数立方和的下界。蒂姆·布朗宁与罗杰·希思-布朗解决了幂次至少为三十三的情形。",
+      "motivation": "三元组的数量给出不同幂和个数的自然增长指数上界。若弱下界成立，就说明不同三元组产生相同幂和的现象不会降低这个增长指数。",
+      "statement": "对每个整数 $k\\ge 3$ 和每个非负整数 $x$，记 $f_{k,3}(x)$ 为不超过 $x$ 且可写成 $n=a^k+b^k+c^k$ 的不同整数 $n$ 的个数，其中 $a,b,c\\in\\mathbb{Z}_{\\ge 0}$。\n\n对每个固定整数 $k\\ge 3$ 和每个实数 $\\varepsilon>0$，是否存在 $x_0=x_0(k,\\varepsilon)$，使每个整数 $x\\ge x_0$ 都满足 $$f_{k,3}(x)>x^{3/k-\\varepsilon}$$？",
+      "title": "埃尔德什与格雷厄姆的三项幂和任意小指数损失下界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202126-32A5-ThreePowerSumsWithArbitrarilySmallExponentLoss",
+  "review_scope": {
+    "boundary_cases": "The threshold can be increased to one. At every cutoff of at least one the values zero and one are represented. A loss at least three divided by the exponent therefore gives an immediate bound.",
+    "correspondence": {
+      "conclusion": "Once the exponent and loss are fixed, an eventual threshold makes the actual count strictly greater than the stated real power.",
+      "correspondence": "The frozen manuscript and target match the inclusive-cutoff formulation. Using half the requested loss absorbs the constant in the upstream asymptotic formulation and also accounts for the book's strict cutoff.",
+      "definitions": "The cardinality counts distinct values at most the cutoff that admit three nonnegative integral bases.",
+      "hypotheses": "The exponent is an integer at least three. The loss ranges over all positive reals.",
+      "reviewer": "site-review-4_7UZKaOjemUYqSTC2J5j4-gY1lHnlrYM1yQbu1wPxg",
+      "scope": "This is the weak lower bound in Erdős Problem 325. The strong lower bound is a separate question. The frozen proposition can be settled by a proof or a proof of its negation.",
+      "source_statement": "Erdős and Graham define the counting function on printed p. 45 and ask for the power with an exponent loss after “or even” on printed p. 46. https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=42"
+    },
+    "dependencies": "The target uses Mathlib's set cardinality, natural arithmetic, casts and real powers. The pinned Formal Conjectures file supplies a comparison statement. The literature provides partial results.",
+    "domains": "Lean uses natural numbers for the exponent, bases, counted values and cutoff. The loss, quotient in the exponent and comparison lie in the reals.",
+    "nonvacuity": "The hypotheses admit exponent three and arbitrarily small positive losses. For every proposed natural threshold there are arbitrarily large cutoffs satisfying its guard.",
+    "preparer": "site-publication-6014c94bd1e97db3ec3f05963b346ea1ab06de14",
+    "reviewer": "site-review-4_7UZKaOjemUYqSTC2J5j4-gY1lHnlrYM1yQbu1wPxg",
+    "source_sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b",
+    "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, p. 46, final paragraph, the weaker lower bound explicitly posed after the words “or even”. The counting function is defined on p. 45.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed both estimates. Erdős and Mahler established the two-summand comparison. Hooley obtained its asymptotic refinement. Wooley proved a smaller exponent for three cubes. Browning and Heath-Brown established a collision bound implying the two estimates for exponents at least 33.",
+    "revision": "6014c94bd1e97db3ec3f05963b346ea1ab06de14",
+    "sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b"
+  },
+  "source_digest": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b",
+  "sources": {
+    "README.md": {
+      "sha256": "af3639e826feb1745cf402275298c705ba013ac66868988892c3c16af8a4dc1b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 3 ≤ k → ∀ ε : ℝ, 0 < ε →\n  ∃ N : ℕ, ∀ x : ℕ, N ≤ x →\n    Real.rpow (x : ℝ) (3 / (k : ℝ) - ε) <\n      ((Set.ncard {n : ℕ | n ≤ x ∧ ∃ a b c : ℕ, a ^ k + b ^ k + c ^ k = n}) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "a028cb8da1cac6f536a735289226feff269ce507838d7978ce4cf8f9a08ef3d2"
+  },
+  "target_id": "proposition"
+}
